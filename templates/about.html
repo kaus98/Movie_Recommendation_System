@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Movies Recommendations | By : Kaus</title>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <!-- Bootstrap 3.3.6 -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css')}}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/AdminLTE.min.css')}}">
+  <!-- AdminLTE Skins. Choose a skin from the css/skins
+       folder instead of downloading all of them to reduce the load. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/skins/_all-skins.min.css')}}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/movies.css')}}">
+
+
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+<!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+<body class="hold-transition skin-purple layout-top-nav">
+<div class="wrapper">
+
+  <header class="main-header">
+    <nav class="navbar navbar-static-top">
+      <div class="container">
+        <div class="navbar-header">
+          <a href="{{ url_for('home')}}" class="navbar-brand"><b>Movies</b></a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse pull-left" id="navbar-collapse">
+          <ul class="nav navbar-nav">
+            <li><a href="{{ url_for('home')}}">Films </a></li>
+            <li class="active"><a href="{{ url_for('about')}}">About</a></li>
+            <li ><a href="#"  data-toggle="modal" data-target=".bs-example-modal-sm"> <i class="fa fa-search"></i></a></li>
+          </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+
+      </div>
+      <!-- /.container-fluid -->
+    </nav>
+  </header>
+<div class="modal fade bs-example-modal-sm" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel">Search Movie by Title or Keyword</h4>
+      </div>
+      <div class="modal-body">
+        <form  action = "{{url_for('search')}}" method = "POST">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="input-group">
+                <span class="input-group-btn">
+                  <button class="btn btn-primary" type="submit" value="submit">Go!</button>
+                </span>
+                <input type="text" class="form-control" name = 'search_field' placeholder="Search for...">
+              </div><!-- /input-group -->
+            </div><!-- /.col-lg-6 -->
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- Full Width Column -->
+  <div class="content-wrapper">
+    <div class="container">
+
+      <!-- INÍCIO DO CONTEÚDO -->
+      <section class="content-header">
+        <h1>About Site </h1>
+      </section>
+
+      <section class="content">
+          <p class="lead">
+            Movie Recommendations System By Factor Similarity Method
+
+          </p>
+          <p class="lead">
+            By - Kaustubh Pathak
+          </p>
+          <p class="lead"></p>
+          <p class="lead">Recommender systems are among the most popular applications of data science today. They are used to predict the "rating" or "preference" that a user would give to an item. Almost every major tech company has applied them in some form or the other: Amazon uses it to suggest products to customers, YouTube uses it to decide which video to play next on autoplay, and Facebook uses it to recommend pages to like and people to follow. </p>
+          <p>
+            <ol>
+              <li class="lead">Simple recommenders: offer generalized recommendations to every user, based on movie popularity and/or genre. The basic idea behind this system is that movies that are more popular and critically acclaimed will have a higher probability of being liked by the average audience. IMDB Top 250 is an example of this system.</li>
+              <li class="lead">Content-based recommenders: suggest similar items based on a particular item. This system uses item metadata, such as genre, director, description, actors, etc. for movies, to make these recommendations. The general idea behind these recommender systems is that if a person liked a particular item, he or she will also like an item that is similar to it.</li>
+              <li class="lead">Collaborative filtering engines: these systems try to predict the rating or preference that a user would give an item-based on past ratings and preferences of other users. Collaborative filters do not require item metadata like its content-based counterparts.</li>
+            </ol>
+          </p>
+          <p class="lead">
+            Other Sites and links:
+            <ul>
+              <li  class="lead"><a href="http://analyse-text.herokuapp.com/">Sentiment Analysis of Sentence</a></li>
+              <li  class="lead"><a href="https://github.com/terminate9298/Face_Recognision">Face Recognision using Transfer Learning</a></li>
+              <li  class="lead"><a href="http://cv.kaus98.ml">My CV</a></li>
+              <li  class="lead"><a href="https://www.kaggle.com/terminate9298/kernels">Kaggle Kernels</a></li>
+            </ul>
+
+          </p>
+        </section>
+    
+    </div>
+    <!-- /.container -->
+  </div>
+  <!-- /.content-wrapper -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="pull-right hidden-xs">
+        <b>Version</b> 1.0.0
+      </div>
+      <strong>Copyright &copy; 2020 <a href="http://cv.kaus98.ml">Kaustubh Pathak</a>.</strong>
+    </div>
+    <!-- /.container -->
+  </footer>
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery 2.2.3 -->
+<script src="{{ url_for('static', filename='plugins/jQuery/jquery-2.2.3.min.js')}}"></script>
+<!-- Bootstrap 3.3.6 -->
+<script src="{{ url_for('static', filename='bootstrap/js/bootstrap.min.js')}}"></script>
+<!-- SlimScroll -->
+<script src="{{ url_for('static', filename='plugins/slimScroll/jquery.slimscroll.min.js')}}"></script>
+<!-- FastClick -->
+<script src="{{ url_for('static', filename='plugins/fastclick/fastclick.js')}}"></script>
+<!-- AdminLTE App -->
+<script src="{{ url_for('static', filename='assets/js/app.min.js')}}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{{ url_for('static', filename='assets/js/demo.js')}}"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Movies Recommendations | By : Kaus</title>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <!-- Bootstrap 3.3.6 -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css')}}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/AdminLTE.min.css')}}">
+  <!-- AdminLTE Skins. Choose a skin from the css/skins
+       folder instead of downloading all of them to reduce the load. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/skins/_all-skins.min.css')}}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/movies.css')}}">
+
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+<!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+<body class="hold-transition skin-purple layout-top-nav">
+<div class="wrapper">
+
+  <header class="main-header">
+    <nav class="navbar navbar-static-top">
+      <div class="container">
+        <div class="navbar-header">
+          <a href="{{ url_for('home')}}" class="navbar-brand"><b>Movies</b></a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse pull-left" id="navbar-collapse">
+          <ul class="nav navbar-nav">
+            <li class="active"><a href="{{ url_for('home')}}">Films <span class="sr-only">(current)</span></a></li>
+            <li><a href="{{ url_for('about')}}">About</a></li>
+            <li ><a href="#"  data-toggle="modal" data-target=".bs-example-modal-sm"> <i class="fa fa-search"></i></a></li>
+          </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+
+      </div>
+      <!-- /.container-fluid -->
+    </nav>
+  </header>
+<div class="modal fade bs-example-modal-sm" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel">Search Movie by Title or Keyword</h4>
+      </div>
+      <div class="modal-body">
+        <form  action = "{{url_for('search')}}" method = "POST">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="input-group">
+                <span class="input-group-btn">
+                  <button class="btn btn-primary" type="submit" value="submit">Go!</button>
+                </span>
+                <input type="text" class="form-control" name = 'search_field' placeholder="Search for...">
+              </div><!-- /input-group -->
+            </div><!-- /.col-lg-6 -->
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- Full Width Column -->
+  <div class="content-wrapper">
+    <div class="container">
+
+      <!-- INíCIO do CONTEÚDO -->
+      <section class="content-header">
+        <h1>
+          Top Famous Movies
+        </h1>
+      </section>
+
+
+      <section class="content">
+		
+        <div class="row">
+        	{%for i in data%}
+                <div class="col-sm-6 col-xs-12">
+                  <a href="{{ url_for('movie' , movie_id= i[5])}}">
+                    <div class="place-info-box">
+                      <span class="place-info-box-icon"><img src="{{'https://image.tmdb.org/t/p/w185/'+i[7]}}" /></span>
+
+                      <div class="place-info-box-content">
+                        <span class="place-info-box-text">{{i[8]}}</span>
+                        <span class="place-info-box-star">{{"{:.2f}".format(i[2])}} <i class="fa fa-star"></i></span>
+                        <span class="place-info-box-detail"><i class="fa fa-calendar"></i> {{i[9]}}</span>
+                        <span class="place-info-box-detail"><i class="fa fa-hourglass"></i> {{i[11]}} Minutes</span>
+                        <span class="place-info-box-detail"><i class="fa fa-star-half"></i> {{i[1]}} Ratings</span>
+                        
+                      </div>
+                      <!-- /.info-box-content -->
+                    </div>
+                  </a>
+                  <!-- /.info-box -->
+                </div>
+			{%endfor%}
+         </div>
+		
+      </section>
+
+      <!-- FIM  do CONTEÚDO -->
+
+      <!-- /.content -->
+    </div>
+    <!-- /.container -->
+  </div>
+  <!-- /.content-wrapper -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="pull-right hidden-xs">
+        <b>Version</b> 1.0.0
+      </div>
+      <strong>Copyright &copy; 2020 <a href="http://cv.kaus98.ml">Kaustubh Pathak</a>.</strong>
+    </div>
+    <!-- /.container -->
+  </footer>
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery 2.2.3 -->
+<script src="{{ url_for('static', filename='plugins/jQuery/jquery-2.2.3.min.js')}}"></script>
+<!-- Bootstrap 3.3.6 -->
+<script src="{{ url_for('static', filename='bootstrap/js/bootstrap.min.js')}}"></script>
+<!-- SlimScroll -->
+<script src="{{ url_for('static', filename='plugins/slimScroll/jquery.slimscroll.min.js')}}"></script>
+<!-- FastClick -->
+<script src="{{ url_for('static', filename='plugins/fastclick/fastclick.js')}}"></script>
+<!-- AdminLTE App -->
+<script src="{{ url_for('static', filename='assets/js/app.min.js')}}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{{ url_for('static', filename='assets/js/demo.js')}}"></script>
+</body>
+</html>
